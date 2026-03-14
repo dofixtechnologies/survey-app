@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Jost:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'Jost', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --gold:    #d97706;
+  --gold-lt: #fef3c7;
+  --ink:     #211e1b;
+  --muted:   #7a6d60;
+  --surface: #faf7f4;
+  --border:  #e8e2db;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #f0ebe3; }
+::-webkit-scrollbar-thumb { background: #c5b9ac; border-radius: 4px; }
+
+/* Focus */
+*:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+
+@layer components {
+  /* ── Inputs ── */
+  .field-input {
+    @apply w-full bg-white border border-obsidian-200 rounded-xl px-4 py-2.5 text-sm
+           text-obsidian-900 placeholder-obsidian-300
+           focus:border-amber-400 focus:ring-0 transition-all duration-200
+           hover:border-obsidian-300;
+  }
+  .field-label {
+    @apply block text-xs font-semibold tracking-widest uppercase text-obsidian-400 mb-2;
+  }
+
+  /* ── Buttons ── */
+  .btn-gold {
+    @apply inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-700
+           text-white font-semibold rounded-xl px-6 py-3 text-sm
+           shadow-md hover:shadow-lg active:scale-[0.98]
+           transition-all duration-200;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-obsidian-200 hover:border-amber-400
+           text-obsidian-700 hover:text-amber-700 font-semibold rounded-xl px-5 py-2.5 text-sm
+           hover:bg-amber-50 active:scale-[0.98] transition-all duration-200;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-1.5 text-sm text-obsidian-400 hover:text-amber-600
+           transition-colors duration-150;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-1.5 text-xs text-obsidian-400 hover:text-red-500
+           hover:bg-red-50 rounded-lg px-2 py-1.5 transition-all duration-150;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-white border border-obsidian-100 rounded-2xl shadow-card;
+  }
+  .card-section {
+    @apply bg-white border border-obsidian-100 rounded-2xl shadow-soft p-6;
+  }
+  .card-area {
+    @apply bg-parchment border border-obsidian-100 rounded-xl p-5 relative;
+  }
+
+  /* ── Section title ── */
+  .section-title {
+    @apply font-display text-2xl font-medium text-obsidian-900 tracking-tight;
+  }
+  .section-sub {
+    @apply text-sm text-obsidian-400 mt-1;
+  }
+
+  /* ── Chips ── */
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold
+           border transition-all duration-150 cursor-pointer select-none;
+  }
+  .chip-active {
+    @apply bg-amber-600 text-white border-amber-600;
+  }
+  .chip-inactive {
+    @apply bg-white text-obsidian-600 border-obsidian-200 hover:border-amber-400 hover:text-amber-700;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    @apply border-t border-obsidian-100 my-6;
+  }
+
+  /* ── Badge ── */
+  .badge {
+    @apply inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1
+           rounded-full bg-amber-100 text-amber-800;
+  }
+}
+
+/* ── Animations ── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.anim-slide-up { animation: slideUp 0.28s ease both; }
+.anim-fade-in  { animation: fadeIn  0.2s ease both; }
+
+.anim-delay-1 { animation-delay: 50ms; }
+.anim-delay-2 { animation-delay: 100ms; }
+.anim-delay-3 { animation-delay: 150ms; }
+.anim-delay-4 { animation-delay: 200ms; }
+
+/* ── Print styles ── */
+@media print {
+  body { background: white !important; }
+  .no-print { display: none !important; }
+}
